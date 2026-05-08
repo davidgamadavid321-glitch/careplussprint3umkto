@@ -1,0 +1,932 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Reset & base ─────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    font-family: 'Manrope', sans-serif;
+    color: #14362c;
+    background:
+      radial-gradient(circle at top left,  rgba(223,245,238,0.95), transparent 35%),
+      radial-gradient(circle at top right, rgba(155,211,106,0.18), transparent 28%),
+      #f8fcfa;
+  }
+
+  #root { min-height: 100vh; }
+
+  img { display: block; max-width: 100%; }
+
+  a, button, input, textarea, select { font: inherit; }
+  a     { color: inherit; }
+  button { cursor: pointer; }
+
+  h1, h2, h3, h4 {
+    margin: 0;
+    font-family: 'Sora', sans-serif;
+    letter-spacing: -0.04em;
+  }
+  p { margin: 0; }
+
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid rgba(28,151,112,0.28);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ─── Complex CSS kept for pseudo-element fidelity ─────────────── */
+/* These selectors use multi-layer radial gradients or ::before/::after
+   that cannot be fully expressed with Tailwind utility classes.      */
+
+@layer components {
+
+  /* ── Skip link ── */
+  .skip-link {
+    position: absolute; left: 16px; top: -64px; z-index: 999;
+    padding: 12px 18px; border-radius: 999px;
+    background: #0d5f47; color: #fff; text-decoration: none;
+    box-shadow: 0 18px 42px rgba(13,95,71,0.08);
+  }
+  .skip-link:focus { top: 16px; }
+
+  /* ── Login page hero (left panel) ── */
+  .login-hero {
+    position: relative; overflow: hidden; min-height: 100%;
+    padding: clamp(42px,4.5vw,62px);
+    background:
+      radial-gradient(circle at 86% 20%,  rgba(28,151,112,0.3),  rgba(28,151,112,0) 28%),
+      radial-gradient(circle at 76% 84%,  rgba(147,203,82,0.42), rgba(147,203,82,0) 34%),
+      radial-gradient(circle at 18% 18%,  rgba(255,255,255,0.08),rgba(255,255,255,0) 22%),
+      linear-gradient(160deg, #0d5f47 0%, #167a5c 28%, #1c9770 54%, #4ab987 78%, #93cb52 100%);
+    isolation: isolate;
+  }
+  .login-hero::before {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      linear-gradient(124deg, rgba(255,255,255,0.14), rgba(255,255,255,0) 28%),
+      radial-gradient(circle at 66% 18%, rgba(255,255,255,0.16), rgba(255,255,255,0) 24%),
+      linear-gradient(90deg,  rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: auto, auto, 124px 124px, 124px 124px;
+    mask-image: linear-gradient(165deg, rgba(0,0,0,0.96), rgba(0,0,0,0.3));
+    opacity: 0.72;
+  }
+  .login-hero::after {
+    content:""; position:absolute; right:-10%; bottom:-14%;
+    width:78%; height:74%; border-radius:999px; pointer-events:none;
+    background: radial-gradient(circle at 40% 40%, rgba(255,255,255,0.18), rgba(255,255,255,0.05) 26%, rgba(255,255,255,0) 54%);
+    filter: blur(10px); opacity:0.86;
+  }
+
+  /* ── Login card panel ── */
+  .login-card {
+    position:relative; display:flex; flex-direction:column; justify-content:center;
+    min-height:100%; padding: clamp(30px,4vw,42px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.72), rgba(255,255,255,0.88) 18%, rgba(255,255,255,0.84) 100%);
+    backdrop-filter: blur(10px); isolation:isolate;
+  }
+  .login-card::before {
+    content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(circle at 0 16%, rgba(28,151,112,0.18), transparent 24%),
+      linear-gradient(90deg, rgba(245,251,248,0.28), rgba(255,255,255,0.74) 24%, rgba(255,255,255,0.58));
+  }
+  .login-card > * { position:relative; z-index:1; width:min(100%,370px); }
+
+  /* ── Signup hero ── */
+  .signup-hero {
+    position:relative; overflow:hidden; min-height:100%;
+    padding: clamp(40px,4.6vw,62px);
+    background:
+      radial-gradient(circle at 86% 22%, rgba(28,151,112,0.3),  rgba(28,151,112,0) 28%),
+      radial-gradient(circle at 76% 84%, rgba(147,203,82,0.4),  rgba(147,203,82,0) 34%),
+      radial-gradient(circle at 18% 18%, rgba(255,255,255,0.08),rgba(255,255,255,0) 22%),
+      linear-gradient(160deg, #0d5f47 0%, #167a5c 30%, #1c9770 56%, #4ab987 78%, #93cb52 100%);
+    isolation:isolate;
+  }
+  .signup-hero::before {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      linear-gradient(124deg, rgba(255,255,255,0.14), rgba(255,255,255,0) 28%),
+      radial-gradient(circle at 66% 18%, rgba(255,255,255,0.16), rgba(255,255,255,0) 24%),
+      linear-gradient(90deg,  rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: auto, auto, 124px 124px, 124px 124px;
+    mask-image: linear-gradient(165deg, rgba(0,0,0,0.96), rgba(0,0,0,0.3));
+    opacity: 0.72;
+  }
+  .signup-hero::after {
+    content:""; position:absolute; right:-12%; bottom:-16%;
+    width:82%; height:76%; border-radius:999px; pointer-events:none;
+    background: radial-gradient(circle at 40% 40%, rgba(255,255,255,0.18), rgba(255,255,255,0.05) 26%, rgba(255,255,255,0) 54%);
+    filter:blur(10px); opacity:0.86;
+  }
+
+  /* ── Plans / Onboarding hero panel ── */
+  .hero-left-panel {
+    position:relative; overflow:hidden;
+    background:
+      linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px),
+      radial-gradient(circle at 64% 88%, rgba(147,203,82,0.84), rgba(28,151,112,0.24) 30%, transparent 63%),
+      radial-gradient(circle at 56% 90%, rgba(255,255,255,0.12), transparent 35%),
+      linear-gradient(180deg, #0f5a44 0%, #146d52 54%, #1c9770 100%);
+    background-size: 98px 98px, 98px 98px, auto, auto, auto;
+  }
+  .hero-left-panel::before {
+    content:""; position:absolute; left:-88px; bottom:-84px;
+    width:470px; height:470px; border-radius:50%; pointer-events:none;
+    background: radial-gradient(circle, rgba(147,203,82,0.82), rgba(28,151,112,0.14) 58%, transparent 74%);
+  }
+  .hero-left-panel::after {
+    content:""; position:absolute; left:24px; bottom:40px;
+    width:410px; height:318px; border-radius:50%; pointer-events:none;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .hero-left-panel > * { position:relative; z-index:1; }
+
+  /* ── Home exclusive programs section background ── */
+  .exclusive-programs-section {
+    position:relative; overflow:hidden;
+    background:
+      radial-gradient(circle at 15% 14%, rgba(255,255,255,0.58), transparent 28%),
+      radial-gradient(circle at 88% 30%, rgba(122,209,128,0.26),  transparent 26%),
+      linear-gradient(180deg, #eaffec 0%, #dcfbe8 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+  }
+  .exclusive-programs-section::before {
+    content:""; position:absolute; left:-4%; right:-4%; bottom:12%; height:44%;
+    pointer-events:none;
+    background:
+      radial-gradient(circle at left center, rgba(255,255,255,0.34), transparent 40%),
+      linear-gradient(90deg, rgba(122,209,128,0.5) 0%, rgba(122,209,128,0.38) 100%);
+    clip-path: ellipse(62% 100% at 50% 100%);
+  }
+
+  /* ── Audience panel visual ── */
+  .audience-panel__visual::before {
+    content:""; position:absolute; inset:24px 24px 18px 14px; border-radius:42px;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(28,151,112,0.14), transparent 28%),
+      linear-gradient(180deg, rgba(255,255,255,0.72) 0%, rgba(231,246,240,0.82) 100%);
+  }
+
+  .audience-section {
+    position: relative;
+    margin-bottom: 88px;
+    padding: 18px 0 8px;
+    font-family: Roboto, sans-serif;
+  }
+
+  .audience-section::before,
+  .audience-section::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .audience-section::before {
+    top: -56px;
+    left: -140px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(28, 151, 112, 0.16) 0%, rgba(28, 151, 112, 0.05) 58%, transparent 70%);
+  }
+
+  .audience-section::after {
+    top: 34px;
+    right: 28px;
+    width: 74px;
+    height: 74px;
+    background-image: radial-gradient(circle, rgba(28, 151, 112, 0.22) 1.6px, transparent 1.6px);
+    background-size: 14px 14px;
+    opacity: 0.9;
+  }
+
+  .audience-copy {
+    max-width: 760px;
+  }
+
+  .home-plans-eyebrow {
+    color: #1c9770;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    font-family: Roboto, sans-serif;
+  }
+
+  .audience-title {
+    color: #1c9770;
+    font-size: clamp(2.3rem, 4.6vw, 4rem);
+    line-height: 1.02;
+    font-family: Roboto, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  .audience-tabs {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    max-width: 980px;
+    margin: 42px auto 0;
+    padding: 10px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 18px 44px rgba(28, 151, 112, 0.1);
+  }
+
+  .audience-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 76px;
+    padding: 14px 20px;
+    border: 0;
+    border-radius: 20px;
+    background: transparent;
+    color: #1c9770;
+    font-size: 1.12rem;
+    font-weight: 400;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .audience-tab + .audience-tab {
+    box-shadow: inset 1px 0 0 rgba(28, 151, 112, 0.1);
+  }
+
+  .audience-tab__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(28, 151, 112, 0.18);
+    color: #1c9770;
+    background: rgba(28, 151, 112, 0.08);
+  }
+
+  .audience-tab.is-active {
+    color: #ffffff;
+    background: #1c9770;
+    box-shadow: 0 16px 34px rgba(28, 151, 112, 0.24);
+  }
+
+  .audience-tab.is-active + .audience-tab {
+    box-shadow: none;
+  }
+
+  .audience-tab.is-active .audience-tab__icon {
+    border-color: rgba(122, 209, 128, 0.22);
+    color: #ffffff;
+    background: rgba(122, 209, 128, 0.14);
+  }
+
+  .audience-panel {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(360px, 0.9fr);
+    gap: 34px;
+    align-items: center;
+    margin-top: 36px;
+  }
+
+  .audience-panel__visual {
+    position: relative;
+    min-height: 420px;
+  }
+
+  .audience-panel__visual::before {
+    content: "";
+    position: absolute;
+    inset: 24px 24px 18px 14px;
+    border-radius: 42px;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(28, 151, 112, 0.14), transparent 28%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(231, 246, 240, 0.82) 100%);
+  }
+
+  .audience-panel__image {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: min(90%, 440px);
+    margin: 0 auto;
+    aspect-ratio: 1.05 / 0.9;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 34px;
+    box-shadow: 0 24px 54px rgba(28, 151, 112, 0.12);
+  }
+
+  .audience-panel__card {
+    position: relative;
+    min-height: 316px;
+    padding: 42px 40px;
+    border-radius: 32px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 24px 54px rgba(28, 151, 112, 0.1);
+    overflow: hidden;
+  }
+
+  .audience-panel__card::before,
+  .audience-panel__card::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .audience-panel__card::before {
+    right: 34px;
+    bottom: 32px;
+    width: 86px;
+    height: 64px;
+    background-image: radial-gradient(circle, rgba(28, 151, 112, 0.16) 1.4px, transparent 1.4px);
+    background-size: 12px 12px;
+  }
+
+  .audience-panel__card::after {
+    top: 28px;
+    right: -38px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 2px solid rgba(28, 151, 112, 0.1);
+  }
+
+  .audience-panel__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    color: #7ad180;
+    background: linear-gradient(180deg, rgba(240, 249, 245, 0.98) 0%, rgba(221, 241, 233, 0.92) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .audience-panel__content {
+    position: relative;
+    z-index: 1;
+    max-width: 420px;
+    margin-top: 20px;
+  }
+
+  .audience-panel__title {
+    position: relative;
+    color: #1c9770;
+    font-size: clamp(2rem, 3.3vw, 3rem);
+    line-height: 1.02;
+    font-family: Roboto, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  .audience-panel__title::after {
+    content: "";
+    display: block;
+    width: 74px;
+    height: 4px;
+    margin-top: 18px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1c9770 0%, #93CB52 100%);
+  }
+
+  .audience-panel__description {
+    margin-top: 22px;
+    color: #18271d;
+    font-size: 1.15rem;
+    line-height: 1.65;
+    font-family: Roboto, sans-serif;
+    font-weight: 400;
+  }
+
+  .audience-panel__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-width: 224px;
+    margin-top: 28px;
+    padding: 16px 26px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #1c9770 0%, #93CB52 100%);
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 16px 32px rgba(28, 151, 112, 0.24);
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      filter 0.25s ease;
+  }
+
+  .audience-panel__button:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 22px 36px rgba(28, 151, 112, 0.28);
+    filter: saturate(1.05);
+  }
+
+  @media (max-width: 991px) {
+    .audience-section {
+      margin-bottom: 64px;
+    }
+
+    .audience-tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 12px;
+    }
+
+    .audience-tab + .audience-tab {
+      box-shadow: none;
+    }
+
+    .audience-panel {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .audience-panel__visual {
+      min-height: auto;
+    }
+
+    .audience-panel__image {
+      width: 100%;
+      max-width: 620px;
+    }
+
+    .audience-panel__card {
+      min-height: auto;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .audience-section {
+      margin-bottom: 52px;
+      padding-top: 0;
+    }
+
+    .audience-title {
+      font-size: 2.5rem;
+    }
+
+    .audience-tabs {
+      grid-template-columns: 1fr;
+      margin-top: 30px;
+      border-radius: 24px;
+    }
+
+    .audience-tab {
+      justify-content: flex-start;
+      min-height: 68px;
+      font-size: 1rem;
+    }
+
+    .audience-panel {
+      margin-top: 24px;
+    }
+
+    .audience-panel__visual::before {
+      inset: 16px 12px 12px 10px;
+      border-radius: 30px;
+    }
+
+    .audience-panel__image {
+      aspect-ratio: 1 / 0.88;
+      border-radius: 26px;
+    }
+
+    .audience-panel__card {
+      padding: 30px 24px;
+      border-radius: 26px;
+    }
+
+    .audience-panel__icon {
+      width: 72px;
+      height: 72px;
+    }
+
+    .audience-panel__title {
+      font-size: 2.2rem;
+    }
+
+    .audience-panel__description {
+      font-size: 1rem;
+    }
+
+    .audience-panel__button {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+
+  /* ── Plan card glassmorphism ── */
+  .plan-card {
+    position:relative; height:100%; border-radius:28px; overflow:hidden;
+    background: linear-gradient(180deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.5) 100%);
+    border: 1px solid rgba(255,255,255,0.6);
+    box-shadow:
+      0 24px 60px rgba(19,53,44,0.12),
+      inset 0 1px 0 rgba(255,255,255,0.85),
+      inset 0 -1px 0 rgba(255,255,255,0.18);
+    backdrop-filter: blur(24px) saturate(1.2);
+  }
+  .plan-card::before {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.08) 38%, transparent 70%),
+      radial-gradient(circle at top left, rgba(255,255,255,0.42), transparent 34%);
+  }
+  .plan-card::after {
+    content:""; position:absolute; inset:1px; border-radius:27px; pointer-events:none;
+    border: 1px solid rgba(255,255,255,0.22);
+  }
+
+  /* ── Health banner section ── */
+  .health-banner-section {
+    padding: 34px 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.5) 100%);
+    border: 1px solid rgba(255,255,255,0.6);
+    box-shadow:
+      0 24px 60px rgba(167,180,177,0.12),
+      inset 0 1px 0 rgba(255,255,255,0.85),
+      inset 0 -1px 0 rgba(255,255,255,0.18);
+    backdrop-filter: blur(24px) saturate(1.2);
+  }
+
+  /* ── Product header ── */
+  .product-header {
+    position:sticky; top:0; z-index:30;
+    backdrop-filter: blur(14px);
+    background: linear-gradient(180deg, rgba(248,252,250,0.9), rgba(248,252,250,0.58) 72%, rgba(248,252,250,0));
+  }
+  .product-header::before {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(circle at 14% 0%, rgba(122,209,195,0.12), transparent 26%),
+      radial-gradient(circle at 88% 8%,  rgba(147,203,82,0.1),   transparent 20%);
+  }
+
+  /* ── Missions sidebar gradient ── */
+  .missions-sidebar {
+    background:
+      linear-gradient(180deg, rgba(147,203,82,0.1), transparent 24%),
+      linear-gradient(180deg, #1c9770 0%, #1c9770 56%, #93cb52 140%);
+  }
+
+  /* ── Missions hero ── */
+  .missions-hero {
+    position:relative; overflow:hidden;
+    background:
+      linear-gradient(135deg, rgba(28,151,112,0.96), rgba(147,203,82,0.88)),
+      #1c9770;
+  }
+  .missions-hero::before {
+    content:""; position:absolute; right:178px; bottom:-70px;
+    width:260px; height:260px; pointer-events:none;
+    border: 34px solid rgba(255,255,255,0.24); border-radius:50%;
+  }
+  .missions-hero::after {
+    content:""; position:absolute; right:0; bottom:0; width:46%; height:100%; pointer-events:none;
+    background:
+      linear-gradient(135deg, transparent 0 42%, rgba(255,255,255,0.12) 42% 68%, transparent 68%),
+      linear-gradient(45deg,  transparent 0 54%, rgba(122,209,128,0.16) 54%);
+  }
+
+  /* ── Onboarding hero panel ── */
+  .onboarding-hero-panel {
+    position:relative; overflow:hidden;
+    padding: 52px 42px 30px 52px; color:#fff;
+    background:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px),
+      radial-gradient(circle at 80% 82%, rgba(147,203,82,0.88), rgba(28,151,112,0.36) 26%, transparent 58%),
+      radial-gradient(circle at 70% 14%, rgba(255,255,255,0.08), transparent 22%),
+      linear-gradient(180deg, #0f5a44 0%, #146d52 58%, #1c9770 100%);
+    background-size: 98px 98px, 98px 98px, auto, auto, auto;
+  }
+  .onboarding-hero-panel::before {
+    content:""; position:absolute; right:-146px; bottom:-168px;
+    width:448px; height:448px; border-radius:50%; pointer-events:none;
+    background: radial-gradient(circle, rgba(147,203,82,0.58), rgba(28,151,112,0.08) 46%, transparent 72%);
+  }
+  .onboarding-hero-panel::after {
+    content:""; position:absolute; right:4px; bottom:42px;
+    width:316px; height:316px; border-radius:50%; pointer-events:none;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 0 0 44px rgba(255,255,255,0.03), 0 0 0 88px rgba(255,255,255,0.022);
+  }
+  .onboarding-hero-panel > * { position:relative; z-index:1; }
+
+  /* ── Journey step marker pseudo-element ── */
+  .journey-marker {
+    position:relative; isolation:isolate;
+    display:inline-flex; align-items:center; justify-content:center;
+  }
+  .journey-marker::before {
+    content:""; position:absolute; inset:2px; border-radius:50%;
+    background: rgba(28,151,112,0.98); z-index:-1;
+  }
+  .journey-marker.is-completed::after {
+    content:""; position:absolute; inset:9px; border-radius:50%; background:#fff;
+  }
+  .journey-marker.is-current::before { background:#fff; }
+
+  /* ── Login page layout ── */
+  .login-page {
+    position:relative; display:flex; align-items:center;
+    min-height:100vh; min-height:100dvh; padding:22px 0;
+  }
+  .login-page::before {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(circle at 10% 18%, rgba(28,151,112,0.22), transparent 24%),
+      radial-gradient(circle at 86% 14%, rgba(147,203,82,0.18), transparent 22%),
+      radial-gradient(circle at 50% 92%, rgba(28,151,112,0.1), transparent 34%),
+      linear-gradient(180deg, rgba(248,252,250,0.12), rgba(28,151,112,0.12));
+  }
+
+  /* ── Login two-column grid ── */
+  .login-grid {
+    position:relative; display:grid;
+    grid-template-columns: minmax(0,1.14fr) minmax(0,0.86fr);
+    min-height: min(780px, calc(100vh - 44px));
+    align-items:stretch; overflow:hidden;
+    border:1px solid rgba(208,231,222,0.92); border-radius:42px;
+    background: linear-gradient(90deg, rgba(233,247,241,0.96) 0%, rgba(242,250,246,0.92) 48%, rgba(250,253,252,0.94) 100%);
+    box-shadow: 0 34px 84px rgba(9,48,36,0.08), inset 0 1px 0 rgba(255,255,255,0.76);
+  }
+  .login-grid::before, .login-grid::after { content:""; position:absolute; pointer-events:none; }
+  .login-grid::before {
+    inset:0;
+    background:
+      radial-gradient(circle at 18% 44%, rgba(28,151,112,0.12), transparent 34%),
+      radial-gradient(circle at 72% 14%, rgba(147,203,82,0.12), transparent 22%);
+    opacity:0.92;
+  }
+  .login-grid::after {
+    top:8%; bottom:8%; left:calc(50% - 58px); width:200px;
+    background: linear-gradient(90deg, rgba(28,151,112,0.16), rgba(147,203,82,0.08) 42%, rgba(255,255,255,0));
+    filter:blur(18px); opacity:0.82;
+  }
+
+  /* ── Login card topbar (responsive absolute positioning) ── */
+  .login-card__topbar { display:flex; justify-content:flex-end; margin-bottom:14px; }
+
+  /* ── Signup page layout ── */
+  .signup-page {
+    position:relative; min-height:100vh; min-height:100dvh; padding:24px 0;
+  }
+  .signup-page::before {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(circle at 12% 14%, rgba(28,151,112,0.18), transparent 22%),
+      radial-gradient(circle at 88% 12%, rgba(147,203,82,0.14), transparent 18%),
+      radial-gradient(circle at 60% 92%, rgba(28,151,112,0.08), transparent 28%),
+      linear-gradient(180deg, rgba(248,252,250,0.14), rgba(28,151,112,0.12));
+  }
+
+  /* ── Signup two-column grid ── */
+  .signup-grid {
+    position:relative; display:grid;
+    grid-template-columns: minmax(0,1.08fr) minmax(0,0.92fr);
+    min-height: min(860px, calc(100vh - 48px));
+    overflow:hidden;
+    border:1px solid rgba(208,231,222,0.92); border-radius:42px;
+    background: linear-gradient(90deg, rgba(233,247,241,0.96) 0%, rgba(242,250,246,0.92) 48%, rgba(250,253,252,0.94) 100%);
+    box-shadow: 0 34px 84px rgba(9,48,36,0.08), inset 0 1px 0 rgba(255,255,255,0.76);
+  }
+  .signup-grid::before, .signup-grid::after { content:""; position:absolute; pointer-events:none; }
+  .signup-grid::before {
+    inset:0;
+    background:
+      radial-gradient(circle at 18% 42%, rgba(28,151,112,0.12), transparent 34%),
+      radial-gradient(circle at 72% 16%, rgba(147,203,82,0.12), transparent 22%);
+    opacity:0.92;
+  }
+  .signup-grid::after {
+    top:8%; bottom:8%; left:calc(50% - 54px); width:190px;
+    background: linear-gradient(90deg, rgba(28,151,112,0.16), rgba(147,203,82,0.08) 42%, rgba(255,255,255,0));
+    filter:blur(18px); opacity:0.82;
+  }
+
+  /* ── Signup right panel ── */
+  .signup-panel {
+    position:relative; display:flex; flex-direction:column;
+    min-height:100%; padding:clamp(30px,4vw,42px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.74), rgba(255,255,255,0.9) 18%, rgba(255,255,255,0.84) 100%);
+    isolation:isolate;
+  }
+  .signup-panel::before {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(circle at 0 16%, rgba(28,151,112,0.18), transparent 24%),
+      linear-gradient(90deg, rgba(245,251,248,0.28), rgba(255,255,255,0.74) 24%, rgba(255,255,255,0.58));
+  }
+  .signup-panel > * { position:relative; z-index:1; width:min(100%,520px); }
+
+  /* ── Signup panel topbar ── */
+  .signup-panel__topbar { display:flex; justify-content:flex-end; margin-bottom:16px; z-index:3; }
+
+  /* ── Signup stream section: hide header + sibling separators on desktop ── */
+  @media (min-width: 768px) {
+    .signup-section--stream .signup-section__header { display:none; }
+    .signup-section--stream + .signup-section--stream {
+      margin-top:12px; padding-top:12px; border-top:1px solid rgba(20,54,44,0.06);
+    }
+    .signup-section + .signup-section { margin-top:14px; padding-top:14px; border-top:1px solid rgba(20,54,44,0.08); }
+  }
+}
+
+/* ── Auth pages responsive overrides ─────────────────────────────── */
+@media (min-width: 768px) {
+  .login-page { padding:0; min-height:100vh; min-height:100dvh; }
+  .login-grid {
+    width:100%; grid-template-columns: minmax(0,1.18fr) minmax(380px,0.82fr);
+    min-height:100vh; min-height:100dvh;
+    border:none; border-radius:0; background:transparent; box-shadow:none; overflow:hidden;
+  }
+  .login-grid::before {
+    background:
+      radial-gradient(circle at 16% 46%, rgba(28,151,112,0.14), transparent 34%),
+      radial-gradient(circle at 78% 16%, rgba(147,203,82,0.12), transparent 24%),
+      radial-gradient(circle at 84% 78%, rgba(147,203,82,0.1), transparent 20%);
+    opacity:0.9;
+  }
+  .login-grid::after { display:none; }
+  .login-hero {
+    min-height:100vh; min-height:100dvh;
+    padding:clamp(34px,3.6vw,52px) clamp(34px,3.8vw,56px);
+    border-radius:0; box-shadow:none;
+  }
+  .login-card {
+    min-height:100vh; min-height:100dvh;
+    padding:26px clamp(34px,3.6vw,56px) 22px clamp(34px,3.6vw,56px);
+    background:
+      radial-gradient(circle at 8% 28%, rgba(28,151,112,0.18), transparent 24%),
+      radial-gradient(circle at 18% 72%, rgba(28,151,112,0.14), transparent 28%),
+      radial-gradient(circle at 86% 10%, rgba(147,203,82,0.12), transparent 18%),
+      linear-gradient(90deg, rgba(231,245,240,0.82) 0%, rgba(241,249,245,0.64) 38%, rgba(248,252,250,0.26) 100%);
+    backdrop-filter:none;
+  }
+  .login-card::before {
+    display:block;
+    background:
+      radial-gradient(circle at 16% 24%, rgba(28,151,112,0.16), transparent 24%),
+      radial-gradient(circle at 24% 58%, rgba(147,203,82,0.14), transparent 26%),
+      linear-gradient(90deg, rgba(28,151,112,0.08), rgba(255,255,255,0) 52%);
+    opacity:0.92;
+  }
+  .login-card > * { width:min(100%,368px); }
+  .login-card__topbar {
+    position:absolute; top:26px; right:clamp(34px,3.6vw,56px); width:auto; margin:0;
+  }
+
+  .signup-page { padding:0; min-height:100vh; min-height:100dvh; }
+  .signup-grid {
+    width:100%; min-height:100vh; min-height:100dvh;
+    border:none; border-radius:0; background:transparent; box-shadow:none;
+  }
+  .signup-grid::before {
+    background:
+      radial-gradient(circle at 16% 46%, rgba(28,151,112,0.14), transparent 34%),
+      radial-gradient(circle at 78% 16%, rgba(147,203,82,0.12), transparent 24%),
+      radial-gradient(circle at 84% 78%, rgba(147,203,82,0.1), transparent 20%);
+    opacity:0.9;
+  }
+  .signup-grid::after { display:none; }
+  .signup-hero {
+    min-height:100vh; min-height:100dvh;
+    padding:clamp(34px,3.6vw,52px) clamp(34px,3.8vw,56px);
+  }
+  .signup-panel {
+    min-height:100vh; min-height:100dvh;
+    padding:26px clamp(34px,3.6vw,56px) 28px clamp(34px,3.6vw,56px);
+    background:
+      radial-gradient(circle at 8% 28%, rgba(28,151,112,0.18), transparent 24%),
+      radial-gradient(circle at 18% 72%, rgba(28,151,112,0.14), transparent 28%),
+      radial-gradient(circle at 86% 10%, rgba(147,203,82,0.12), transparent 18%),
+      linear-gradient(90deg, rgba(231,245,240,0.82) 0%, rgba(241,249,245,0.64) 38%, rgba(248,252,250,0.26) 100%);
+    overflow-y:auto;
+  }
+  .signup-panel::before {
+    background:
+      radial-gradient(circle at 16% 24%, rgba(28,151,112,0.16), transparent 24%),
+      radial-gradient(circle at 24% 58%, rgba(147,203,82,0.14), transparent 26%),
+      linear-gradient(90deg, rgba(28,151,112,0.08), rgba(255,255,255,0) 52%);
+    opacity:0.92;
+  }
+  .signup-panel > * { width:min(100%,470px); }
+  .signup-panel__topbar {
+    position:absolute; top:26px; right:clamp(34px,3.6vw,56px); width:auto; margin:0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .login-grid { grid-template-columns: minmax(0,1.3fr) minmax(500px,0.7fr); }
+  .login-card {
+    background:
+      radial-gradient(circle at 4% 24%, rgba(28,151,112,0.22), transparent 24%),
+      radial-gradient(circle at 14% 68%, rgba(28,151,112,0.18), transparent 30%),
+      radial-gradient(circle at 84% 10%, rgba(147,203,82,0.14), transparent 18%),
+      linear-gradient(90deg, rgba(223,242,235,0.92) 0%, rgba(236,247,241,0.76) 34%, rgba(246,251,248,0.34) 100%);
+  }
+  .login-card::before {
+    background:
+      radial-gradient(circle at 12% 22%, rgba(28,151,112,0.2), transparent 24%),
+      radial-gradient(circle at 18% 56%, rgba(147,203,82,0.18), transparent 28%),
+      linear-gradient(90deg, rgba(28,151,112,0.12), rgba(255,255,255,0) 56%);
+    opacity:0.98;
+  }
+  .login-card > * { width:min(100%,500px); }
+
+  .signup-grid { grid-template-columns: minmax(0,1.22fr) minmax(520px,0.78fr); }
+  .signup-panel {
+    background:
+      radial-gradient(circle at 4% 24%, rgba(28,151,112,0.22), transparent 24%),
+      radial-gradient(circle at 14% 68%, rgba(28,151,112,0.18), transparent 30%),
+      radial-gradient(circle at 84% 10%, rgba(147,203,82,0.14), transparent 18%),
+      linear-gradient(90deg, rgba(223,242,235,0.92) 0%, rgba(236,247,241,0.76) 34%, rgba(246,251,248,0.34) 100%);
+  }
+  .signup-panel::before {
+    background:
+      radial-gradient(circle at 12% 22%, rgba(28,151,112,0.2), transparent 24%),
+      radial-gradient(circle at 18% 56%, rgba(147,203,82,0.18), transparent 28%),
+      linear-gradient(90deg, rgba(28,151,112,0.12), rgba(255,255,255,0) 56%);
+    opacity:0.98;
+  }
+  .signup-panel > * { width:min(100%,500px); }
+}
+
+@media (max-width: 767.98px) {
+  .login-page { padding:4px 0 28px; }
+  .login-page::before {
+    background:
+      radial-gradient(circle at 12% 8%, rgba(28,151,112,0.2), transparent 24%),
+      radial-gradient(circle at 88% 2%, rgba(147,203,82,0.14), transparent 18%),
+      radial-gradient(circle at 50% 92%, rgba(28,151,112,0.1), transparent 34%),
+      linear-gradient(180deg, rgba(248,252,250,0.12), rgba(28,151,112,0.1));
+  }
+  .login-grid {
+    grid-template-columns:1fr; gap:0; max-width:430px; min-height:auto; margin:0 auto;
+    border:none; border-radius:0; background:transparent; box-shadow:none;
+  }
+  .login-grid::before, .login-grid::after { display:none; }
+  .login-hero { display:none; }
+  .login-card {
+    padding:0; border:none; border-radius:0; background:transparent; box-shadow:none; backdrop-filter:none;
+  }
+  .login-card::before, .login-card__topbar { display:none; }
+  .login-card > * { width:100%; }
+
+  .signup-page { padding:4px 0 28px; }
+  .signup-page::before {
+    background:
+      radial-gradient(circle at 12% 8%, rgba(28,151,112,0.2), transparent 24%),
+      radial-gradient(circle at 88% 2%, rgba(147,203,82,0.14), transparent 18%),
+      radial-gradient(circle at 50% 92%, rgba(28,151,112,0.1), transparent 34%),
+      linear-gradient(180deg, rgba(248,252,250,0.12), rgba(28,151,112,0.1));
+  }
+  .signup-grid {
+    grid-template-columns:1fr; gap:0; max-width:430px; min-height:auto; margin:0 auto;
+    border:none; border-radius:0; background:transparent; box-shadow:none;
+  }
+  .signup-grid::before, .signup-grid::after { display:none; }
+  .signup-hero { display:none; }
+  .signup-panel { padding:0; background:transparent; }
+  .signup-panel::before { display:none; }
+  .signup-panel > * { width:100%; }
+  .signup-panel__topbar { display:none; }
+}
